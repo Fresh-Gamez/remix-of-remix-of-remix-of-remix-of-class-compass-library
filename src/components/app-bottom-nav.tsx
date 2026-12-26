@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { Gamepad2, LibraryBig, Radio, Tv } from 'lucide-react';
+import { LibraryBig, Clapperboard } from 'lucide-react';
 
 export type AppSection = 'library' | 'radio' | 'television' | 'games';
 
@@ -25,17 +25,15 @@ export function appSection(pathname: string): AppSection {
 
 const tabs = [
   { section: 'library', to: '/', label: 'Library', Icon: LibraryBig },
-  { section: 'radio', to: '/radio', label: 'Fresh Radio', Icon: Radio },
-  { section: 'television', to: '/freshflix', label: 'Fresh TV', Icon: Tv },
-  { section: 'games', to: '/games', label: 'Fresh Games', Icon: Gamepad2 },
+  { section: 'entertainment', to: '/entertainment', label: 'Entertainment', Icon: Clapperboard },
 ] as const;
 
-/** Sticky WhatsApp-style tab bar switching between the Library, Radio, Television and Games. */
+/** Group all media sections under the Entertainment hub without changing their themes. */
 export function AppBottomNav() {
   // state.location is the destination as soon as a navigation starts, so the tab flips on tap.
   const pathname = useRouterState({ select: s => s.location.pathname });
   const pending = useRouterState({ select: s => s.status === 'pending' });
-  const current = appSection(pathname);
+  const current = pathname === '/entertainment' || appSection(pathname) !== 'library' ? 'entertainment' : 'library';
   return (
     <nav className="app-bottom-nav" aria-label="App sections">
       {tabs.map(({ section, to, label, Icon }) => {
@@ -45,7 +43,6 @@ export function AppBottomNav() {
             <span className="app-bottom-nav-icon"><Icon strokeWidth={2.25} aria-hidden="true" /></span>
             <span className="app-bottom-nav-label">
               {label}
-              {(section === 'radio' || section === 'television') && <><span className="app-bottom-nav-live" aria-hidden="true" /><span className="sr-only"> — Live</span></>}
             </span>
           </Link>
         );

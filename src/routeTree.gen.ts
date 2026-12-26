@@ -14,6 +14,7 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as EntertainmentRouteImport } from './routes/entertainment'
 import { Route as FreshflixRouteImport } from './routes/freshflix'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -89,6 +90,11 @@ const CookiesRoute = CookiesRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntertainmentRoute = EntertainmentRouteImport.update({
+  id: '/entertainment',
+  path: '/entertainment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreshflixRoute = FreshflixRouteImport.update({
@@ -354,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
   '/privacy': typeof PrivacyRoute
@@ -412,6 +419,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/entertainment': typeof EntertainmentRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -468,6 +476,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
   '/privacy': typeof PrivacyRoute
@@ -528,6 +537,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/entertainment'
     | '/freshflix'
     | '/games'
     | '/privacy'
@@ -586,6 +596,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/entertainment'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
@@ -641,6 +652,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/entertainment'
     | '/freshflix'
     | '/games'
     | '/privacy'
@@ -700,6 +712,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CookiesRoute: typeof CookiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  EntertainmentRoute: typeof EntertainmentRoute
   FreshflixRoute: typeof FreshflixRouteWithChildren
   GamesRoute: typeof GamesRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
@@ -751,6 +764,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entertainment': {
+      id: '/entertainment'
+      path: '/entertainment'
+      fullPath: '/entertainment'
+      preLoaderRoute: typeof EntertainmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/freshflix': {
@@ -1219,6 +1239,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CookiesRoute: CookiesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  EntertainmentRoute: EntertainmentRoute,
   FreshflixRoute: FreshflixRouteWithChildren,
   GamesRoute: GamesRouteWithChildren,
   PrivacyRoute: PrivacyRoute,

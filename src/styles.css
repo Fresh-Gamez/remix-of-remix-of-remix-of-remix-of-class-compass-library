@@ -1147,7 +1147,7 @@ body { padding-bottom: var(--app-bottom-nav-height); }
 .whatsapp-chat a.africaVotesChat { bottom: var(--float-chat-bottom) !important; }
 .whatsapp-chat #africavotes-chat { bottom: calc(90px + var(--app-bottom-nav-height)) !important; }
 .scroll-top-button { right: 8px; bottom: var(--float-above-chat-bottom); }
-.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 2100; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: var(--app-bottom-nav-height); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(16px); border-top: 1px solid var(--border); color: var(--muted-foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app-bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .app-bottom-nav a:hover { color: var(--foreground); text-decoration: none; }
 .app-bottom-nav .app-bottom-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 66px; height: 32px; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }
@@ -1209,4 +1209,20 @@ html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-in
 .platform-stat-icon { width:28px; height:28px; color:var(--stats-accent); margin-bottom:16px; }
 .platform-stat-label { order:2; color:var(--stats-label); font-size:12px; font-weight:600; text-align:center; line-height:1.4; }
 .platform-stat-value { max-width:100%; margin:0 0 5px; font-size:28px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.entertainment-page { max-width:1080px; margin:0 auto; padding:clamp(28px,5vw,64px) 24px 48px; color:var(--foreground); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+.entertainment-heading { margin-bottom:32px; }
+.entertainment-eyebrow { color:var(--primary); font-weight:700; font-size:13px; letter-spacing:.04em; margin:0 0 10px; }
+.entertainment-heading h1 { font-size:clamp(32px,5vw,48px); font-weight:800; line-height:1.15; margin:0 0 14px; }
+.entertainment-heading > p:last-child { color:var(--muted-foreground); margin:0; line-height:1.6; }
+.entertainment-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.entertainment-card { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:28px; background:var(--card); color:var(--card-foreground); border:1px solid var(--border); border-radius:20px; text-decoration:none; box-shadow:0 8px 28px color-mix(in oklab,var(--foreground) 6%,transparent); transition:border-color .2s ease,transform .2s ease; }
+.entertainment-card:hover { color:var(--card-foreground); border-color:var(--primary); text-decoration:none; transform:translateY(-3px); }
+.entertainment-card:focus-visible { outline:3px solid var(--ring); outline-offset:4px; }
+.entertainment-card-icon { display:grid; place-items:center; width:76px; height:76px; margin-bottom:24px; border-radius:20px; background:color-mix(in oklab,var(--primary) 12%,var(--card)); color:var(--primary); }
+.entertainment-card-icon svg { width:40px; height:40px; }
+.entertainment-card h2 { font-size:24px; font-weight:750; line-height:1.25; margin:0 0 12px; }
+.entertainment-card p { color:var(--muted-foreground); font-size:15px; line-height:1.6; margin:0 0 28px; }
+.entertainment-card-open { display:flex; align-items:center; gap:8px; margin-top:auto; color:var(--primary); font-size:14px; font-weight:700; }
+@media(max-width:700px) { .entertainment-page { padding-inline:20px; } .entertainment-grid { grid-template-columns:minmax(0,1fr); gap:16px; } .entertainment-card { padding:24px; } .entertainment-card-icon { width:64px; height:64px; margin-bottom:18px; } }
+@media(prefers-reduced-motion:reduce) { .entertainment-card { transition:none; } .entertainment-card:hover { transform:none; } }
 @media(max-width:480px) { .platform-stats { padding-inline:12px; margin-block:22px 28px; } .platform-stats-grid { gap:8px; } .platform-stat { min-height:136px; padding:18px 5px 14px; border-bottom-width:5px; } .platform-stat-value { font-size:clamp(16px,5vw,20px); } .platform-stat-label { font-size:10px; } .platform-stat-icon { width:24px; height:24px; margin-bottom:12px; } }

@@ -1,5 +1,11 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Entertainment navigation
+
+- [x] Replace the four bottom links with Library and Entertainment; preserve existing section themes.
+- [x] Add the three Entertainment cards and include the hub in GitHub Pages exports.
+- [x] All 27 focused tests pass; browser checks cover all three cards, returns, highlighting and phone/desktop appearance in both themes.
+
 # Document viewer loading
 
 - [ ] Keep one loading indicator and cancel pending pop-up startup on Back or Close.
