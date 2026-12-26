@@ -2,6 +2,7 @@
 
 # Entertainment navigation
 
+- [ ] Add the uploaded Fresh Music, Fresh Flix and Fresh Games logos and compact grid; verify all cards fit above the fold on phones in both themes.
 - [x] Replace the four bottom links with Library and Entertainment; preserve existing section themes.
 - [x] Add the three Entertainment cards and include the hub in GitHub Pages exports.
 - [x] All 27 focused tests pass; browser checks cover all three cards, returns, highlighting and phone/desktop appearance in both themes.
