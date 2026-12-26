@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft, Search } from 'lucide-react';
-import { educationCard, educationGroups, findEducationGroup, filterEducationVideos, type EducationFilters as Filters } from '@/lib/tube/educational-videos';
+import { educationCard, educationGroups, findEducationGroup, filterEducationVideos, type EducationFilters as Filters } from '@/lib/freshflix/educational-videos';
 import { EducationFilters } from '@/components/freshflix/EducationFilters';
 import { LandscapeCard } from '@/components/freshflix/LandscapeCard';
 import { Button } from '@/components/freshflix/ui/button';

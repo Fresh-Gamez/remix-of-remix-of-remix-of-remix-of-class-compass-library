@@ -4,7 +4,7 @@ import { isSitemapRouteIncluded, publicCatalogPaths, SITEMAP_BASE_URL, sitemapPa
 import { freshflixCategoryPaths } from '@/lib/freshflix/categories';
 import { gamesCategoryPaths } from '@/lib/games/seo-paths';
 import { documentSeoPaths } from '@/lib/seo-pages';
-import { educationGroups, educationalVideos } from '@/lib/tube/educational-videos';
+import { educationGroups, educationalVideos } from '@/lib/freshflix/educational-videos';
 
 export const Route = createFileRoute('/sitemap.xml')({
   staticData: { sitemap: false },

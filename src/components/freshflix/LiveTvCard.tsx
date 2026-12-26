@@ -2,7 +2,7 @@ import { useImageSources } from '@/hooks/use-image-sources';
 import { withCloudflareImages } from '@/lib/cloudflare-media';
 import { Link } from '@tanstack/react-router';
 import { ChevronRight, RadioTower } from 'lucide-react';
-import { ugandaLiveTvChannels, type LiveTvChannel, type LiveTvShelfGroup } from '@/lib/tv-tv';
+import { ugandaLiveTvChannels, type LiveTvChannel, type LiveTvShelfGroup } from '@/lib/freshflix/live-tv';
 import { Button } from './ui/button';
 import { ScrollableShelf } from '@/components/ScrollableShelf';
 

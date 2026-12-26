@@ -52,7 +52,7 @@ export function AppShell({children}:{children:ReactNode}) {
             {id:'christmas',title:'Christmas',icon:Sparkles},
             {id:'mixes',title:'Mixes',icon:Radio},
           ].map(({id,title,icon:Icon})=><SheetClose asChild key={id}><Button asChild variant="ghost" className={path===`/mix/${id}`?'side-link active':'side-link'}><Link to="/music/mix/$mixId" params={{mixId:id}} search={{page:1}} aria-current={path===`/mix/${id}`?'page':undefined}><Icon />{title}</Link></Button></SheetClose>)}
-          <h3 className="side-section-title side-section-divider">Fresh Teacher’s Radio</h3>
+          <h3 className="side-section-title side-section-divider">Fresh Teacher’s Music</h3>
           {[
             {id:'school-music',title:'School Music',icon:GraduationCap},
             {id:'binyanyanyanya',title:'Binyanyanyanya',icon:MicVocal},

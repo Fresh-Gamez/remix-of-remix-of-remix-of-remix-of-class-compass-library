@@ -6,7 +6,7 @@ import { setDataSaver, useDataSaver } from '@/hooks/use-data-saver';
 import { Button } from './ui/button';
 import { LiveTvArtwork } from './LiveTvCard';
 import { PlayerPictureInPicture } from './PlayerPictureInPicture';
-import { liveTvChannelsInCountry, type LiveTvChannel } from '@/lib/tv-tv';
+import { liveTvChannelsInCountry, type LiveTvChannel } from '@/lib/freshflix/live-tv';
 
 export function LiveTvControls({ channel, onChannelChange, channels }: { channel: LiveTvChannel; onChannelChange?: (id: string) => void; channels?: LiveTvChannel[] }) {
   const [open, setOpen] = useState(false);

@@ -19,7 +19,7 @@ export function freshflixHead({ path, title, description, image, type = 'website
       { title }, { name: 'description', content: description },
       { property: 'og:title', content: title }, { property: 'og:description', content: description },
       { property: 'og:type', content: type }, { property: 'og:url', content: url },
-      { property: 'og:site_name', content: 'FreshFlix' }, { property: 'og:locale', content: 'en_UG' },
+      { property: 'og:site_name', content: path.startsWith('/tube') ? 'FreshTube' : path.startsWith('/tv') ? 'Fresh TV' : 'FreshFlix' }, { property: 'og:locale', content: 'en_UG' },
       ...(cover ? [{ property: 'og:image', content: cover }, { property: 'og:image:alt', content: title }] : []),
       { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description }, ...(cover ? [{ name: 'twitter:image', content: cover }] : []),

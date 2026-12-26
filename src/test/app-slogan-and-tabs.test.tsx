@@ -72,7 +72,7 @@ it('marks Entertainment active and loading as soon as navigation to Fresh TV sta
   expect(screen.getByRole('link', { name: 'Library' }).getAttribute('data-pending')).toBe('false');
 });
 
-it.each(['/entertainment', '/radio', '/radio/live', '/games', '/games/game/tetris'])('keeps Entertainment active at %s and links back to the hub', (pathname) => {
+it.each(['/music', '/tv', '/tube', '/entertainment', '/radio', '/radio/live', '/games', '/games/game/tetris'])('keeps Entertainment active at %s and links back to the hub', (pathname) => {
   routerMock.pathname = pathname;
   render(<AppBottomNav />);
   expect(screen.getByRole('link', { name: 'Entertainment' })).toHaveAttribute('data-active', 'true');

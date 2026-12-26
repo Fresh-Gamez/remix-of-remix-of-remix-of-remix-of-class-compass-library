@@ -1,7 +1,8 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { LibraryBig, Clapperboard } from 'lucide-react';
+import { themeSectionForPath, type ThemeSection } from '@/lib/theme';
 
-export type AppSection = 'library' | 'radio' | 'television' | 'games';
+export type AppSection = ThemeSection;
 
 /** Television is Fresh TV; the name is kept for existing callers. */
 export function isEntertainmentPath(pathname: string) {
@@ -17,10 +18,7 @@ export function isGamesPath(pathname: string) {
 }
 
 export function appSection(pathname: string): AppSection {
-  if (isGamesPath(pathname)) return 'games';
-  if (isEntertainmentPath(pathname)) return 'television';
-  if (isRadioPath(pathname)) return 'radio';
-  return 'library';
+  return themeSectionForPath(pathname);
 }
 
 const tabs = [

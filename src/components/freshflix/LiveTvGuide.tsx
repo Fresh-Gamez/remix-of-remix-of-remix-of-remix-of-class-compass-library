@@ -5,7 +5,7 @@ import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/freshflix/ui/button';
 import { FilterSelect } from '@/components/shared/FilterSelect';
 import { LiveTvArtwork, LiveTvChannelCard } from './LiveTvCard';
-import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/tv-tv';
+import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/freshflix/live-tv';
 import { closePageDock } from '@/lib/freshflix/video-dock';
 
 const LiveTvPlayer = lazy(() => import('./LiveTvPlayer'));

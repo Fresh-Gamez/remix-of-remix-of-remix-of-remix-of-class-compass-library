@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, Pause, Play, RadioTower } from 'lucide-react';
-import { heroLiveTvChannels } from '@/lib/tv-tv';
+import { heroLiveTvChannels } from '@/lib/freshflix/live-tv';
 import { LiveTvArtwork } from './LiveTvCard';
 
 export function LiveTvCarousel() {

@@ -1,6 +1,4 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
-
-export const Route = createFileRoute('/radio')({
-  staticData: { sitemap: false },
-  beforeLoad: ({ params, location }) => { throw redirect({ href: `/music${location.searchStr}${location.hash ? "#" + location.hash : ""}`, statusCode: 301 }); },
-});
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { EntertainmentSectionShell } from '@/components/entertainment-section-shell';
+export const Route = createFileRoute('/radio')({ staticData: { sitemap: false }, component: RadioLayout });
+function RadioLayout() { return <EntertainmentSectionShell section="radio"><Outlet /></EntertainmentSectionShell>; }

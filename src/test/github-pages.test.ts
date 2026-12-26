@@ -27,3 +27,6 @@ it.each(['/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/s
     expect(githubPagesPaths()).toContain(path);
   },
 );
+it.each(['/radio', '/music', '/tv', '/tube', '/freshflix', '/games', '/tube/education/all'])('exports the independent Entertainment destination %s', path => {
+  expect(githubPagesPaths()).toContain(path);
+});

@@ -12,8 +12,6 @@ import { HomeShelf, HomeCountdown, HomeDiscovery, QuickPick, HomeMix } from '@/c
 import { openFullPlayer, useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
 import { LazyMount } from '@/components/LazyMount';
-import { LocalRadioShelf, LiveRadioShelf, StationGroupShelf } from '@/components/music/LiveStations';
-import { heroStations, stationShelfGroups } from '@/lib/music/live-stations';
 
 export const Route = createFileRoute('/music/')({ staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),

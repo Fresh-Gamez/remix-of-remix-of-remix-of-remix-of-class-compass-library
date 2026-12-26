@@ -10,13 +10,8 @@ import { validateFeedSearch } from "@/lib/freshflix/feed";
 import { featuredSlides, homeRows } from "@/lib/freshflix/media-browsing";
 import { LandscapeRow } from "@/components/freshflix/LandscapeCard";
 import { VjFilterBar } from "@/components/freshflix/HomeInfiniteGrid";
-import { LiveTvGroupShelf, LiveTvShelf } from "@/components/freshflix/LiveTvCard";
-import { LiveTvCarousel } from "@/components/freshflix/LiveTvCarousel";
-import { heroLiveTvChannels, liveTvShelfGroups, liveTvCountryCounts } from "@/lib/freshflix/live-tv";
 import { PlatformStats, tvStatIcons, type PlatformStat } from '@/components/PlatformStats';
 import catalogSummary from '@/data/freshflix/catalog-summary.json';
-import { EducationShelf } from '@/components/freshflix/EducationShelf';
-import { educationShelfGroups, findEducationGroup, interleaveEducation } from '@/lib/freshflix/educational-videos';
 
 export const Route = createFileRoute("/freshflix/")({
   staticData: { sitemap: true },

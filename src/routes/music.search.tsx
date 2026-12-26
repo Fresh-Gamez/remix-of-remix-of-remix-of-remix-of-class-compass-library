@@ -8,15 +8,12 @@ import { pageNumber, type ArtistSummary, type SongResult } from '@/lib/music/typ
 import { Artwork, ArtistCard, CatalogError, MissingMusic, Section } from '@/components/music/CatalogUI';
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
-import { StationCards } from '@/components/music/LiveStations';
-import { searchStations } from '@/lib/music/live-stations';
-import { radioCatalogOptions } from '@/lib/live/catalog-options';
 import type { MusicTrack } from '@/lib/music/types';
 import { openFullPlayer } from '@/components/music/MusicPlayerProvider';
 
 type Filter = 'all' | 'songs' | 'artists';
 const FILTERS: Array<{ id: Filter; label: string }> = [{ id: 'all', label: 'All' }, { id: 'songs', label: 'Songs' }, { id: 'artists', label: 'Artists' }];
-const RECENT_KEY = 'ugatunes-recent-searches';
+const RECENT_KEY = 'fresh-music-recent-searches';
 
 export const Route = createFileRoute('/music/search')({ staticData: { sitemap: false },
   validateSearch: (search: { q?: unknown; page?: unknown; type?: unknown }): { q: string; page: number; type?: 'songs' | 'artists' } => ({
@@ -79,7 +76,7 @@ function SearchPage() {
   const showSongs = (type === 'all' || type === 'songs') && songs.length > 0;
   const lower = q.trim().toLowerCase();
   const exactArtist = artists.find(a => a.name.toLowerCase() === lower);
-  const top: Top | undefined = type === 'all' && active ? exactArtist ? { kind: 'artist', artist: exactArtist } : songs[0] ? { kind: 'song', song: songs[0] } : artists[0] ? { kind: 'artist', artist: artists[0] } : undefined;
+  const top: Top | undefined = type === 'all' && active ? exactArtist ? { kind: 'artist', artist: exactArtist } : songs[0] ? { kind: 'song', song: songs[0] } : artists[0] ? { kind: 'artist', artist: artists[0] } : undefined : undefined;
 
   return <>
     <h1 className="mb-5 text-3xl font-bold">Search</h1>

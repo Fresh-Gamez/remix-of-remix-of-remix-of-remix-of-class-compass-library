@@ -4,7 +4,7 @@ import { tvCatalogOptions, needsInternationalTv } from '@/lib/live/catalog-optio
 import { CatalogError, MissingMusic } from '@/components/music/CatalogUI';
 import { LiveTvGuide } from '@/components/freshflix/LiveTvGuide';
 import { freshflixHead } from '@/lib/freshflix/page-meta';
-import { liveTvCountryCounts, validateLiveTvSearch, type LiveTvSearch } from '@/lib/tv-tv';
+import { liveTvCountryCounts, validateLiveTvSearch, type LiveTvSearch } from '@/lib/freshflix/live-tv';
 
 export const Route = createFileRoute('/tv/')({
   staticData: { sitemap: true },

@@ -298,7 +298,7 @@ export function GlobalMusicPlayer() {
  const [volumeOpen, setVolumeOpen] = useState(false);
  const expandRef = useRef<HTMLButtonElement>(null);
  // Outside Fresh Radio the player carries its own scope so radio styling still applies.
- const onRadio = useLocation({ select: location => location.pathname === '/radio' || location.pathname.startsWith('/radio/') });
+ const onRadio = useLocation({ select: location => /^\/(radio|music)(?:\/|$)/.test(location.pathname) });
  const [scope, setScope] = useState<HTMLDivElement | null>(null);
  const track = p.currentTrack;
  const features = playbackFeatures(track);
