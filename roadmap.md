@@ -2,10 +2,11 @@
 
 # Independent Entertainment sections
 
-- [ ] Move Music, live TV and educational videos to independent addresses and preserve old links.
-- [ ] Give each section its own branding, menu, footer, scoped search and recent searches; keep background audio.
-- [ ] Update Entertainment destinations, themes, metadata, sitemap and GitHub Pages exports.
-- [ ] Verify redirects, catalog-only searches, navigation, phone appearance and persistent audio; run focused tests.
+- [x] Move Music, live TV and educational videos to independent addresses and preserve old links.
+- [x] Give each section its own branding, menu, footer, scoped search and recent searches; keep background audio.
+- [x] Update Entertainment destinations, themes, metadata, sitemap and GitHub Pages exports.
+- [x] Verify redirects, catalog-only searches, navigation, phone appearance and persistent audio; full suite passes (1,109 tests, 4 skipped), and final sitemap/audio tests pass.
+- [ ] Verify isolated GitHub Pages output and live broadcaster playback on real devices (production deployment and provider availability not checked in this turn).
 
 # Entertainment navigation
 

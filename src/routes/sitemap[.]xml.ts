@@ -38,7 +38,7 @@ export const Route = createFileRoute('/sitemap.xml')({
     }
     for (const group of educationGroups) {
       const location = router.buildLocation({ to: '/tube/education/$slug', params: { slug: group.slug }, search: { q: '', page: 1 }, hash: '' });
-      const path = sitemapPathForLocation(router, location, '/tube/education/$slug');
+      const path = sitemapPathForLocation(router, { pathname: location.pathname, publicHref: location.pathname }, '/tube/education/$slug');
       if (path) entries.push({ path });
     }
     for (const video of educationalVideos) {

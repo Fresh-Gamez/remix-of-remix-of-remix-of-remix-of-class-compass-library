@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, Link, redirect } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ChevronRight, Play, Search, Shuffle } from 'lucide-react';
@@ -10,6 +10,7 @@ import { ShareButton } from '@/components/music/ShareButton';
 import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/music/artist/$artistId')({ staticData: { sitemap: false },
+  beforeLoad: ({ params }) => { if (params.artistId === 'live-radio') throw redirect({ to: '/radio', statusCode: 301 }); },
   loader: ({ context, params }) => context.queryClient.ensureQueryData(artistOptions(params.artistId)),
   head: ({ loaderData: artist, params }) => {
     const path = `/artist/${params.artistId}`;

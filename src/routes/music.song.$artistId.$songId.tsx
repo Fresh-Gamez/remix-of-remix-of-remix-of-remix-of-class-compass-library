@@ -1,5 +1,5 @@
 import { EqualizerBars } from '@/components/music/EqualizerBars';
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { ChevronRight, ListPlus, Pause, Play } from 'lucide-react';
 import { useState } from 'react';
@@ -13,6 +13,7 @@ import { DownloadButton } from '@/components/music/DownloadButton';
 import { Button } from '@/components/ui/button';
 
 export const Route = createFileRoute('/music/song/$artistId/$songId')({ staticData: { sitemap: false },
+  beforeLoad: ({ params }) => { if (params.artistId === 'live-radio') throw redirect({ to: '/radio/station/$stationId', params: { stationId: params.songId }, statusCode: 301 }); },
   loader: async ({ context, params }) => {
     const [artist] = await Promise.all([
       context.queryClient.ensureQueryData(artistOptions(params.artistId, params.songId)),
