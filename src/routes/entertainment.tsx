@@ -1,9 +1,6 @@
 import { createFileRoute, Link, linkOptions } from '@tanstack/react-router';
-import { ArrowUpRight, GraduationCap, Radio, Tv } from 'lucide-react';
+import { ChevronRight, Clapperboard, Gamepad2, GraduationCap, Music2, Radio, Tv } from 'lucide-react';
 import { pageMeta } from '@/lib/site';
-import musicLogo from '@/assets/fresh-music-logo.jpg.asset.json';
-import flixLogo from '@/assets/fresh-flix-logo.png.asset.json';
-import gamesLogo from '@/assets/fresh-games-logo.jpg.asset.json';
 
 export const Route = createFileRoute('/entertainment')({
   staticData: { sitemap: true },
@@ -16,12 +13,12 @@ export const Route = createFileRoute('/entertainment')({
 });
 
 const destinations = [
-  { link: linkOptions({ to: '/freshflix', search: { page: 1 } }), name: 'FreshFlix', description: 'Movies', logo: flixLogo, Icon: null },
-  { link: linkOptions({ to: '/radio', search: {} }), name: 'Fresh Radio', description: 'Live Radio', logo: null, Icon: Radio },
-  { link: linkOptions({ to: '/tv', search: {} }), name: 'Fresh TV', description: 'Live TV', logo: null, Icon: Tv },
-  { link: linkOptions({ to: '/tube' }), name: 'FreshTube', description: 'Educational Videos', logo: null, Icon: GraduationCap },
-  { link: linkOptions({ to: '/music' }), name: 'Fresh Music', description: 'Songs', logo: musicLogo, Icon: null },
-  { link: linkOptions({ to: '/games' }), name: 'Fresh Games', description: 'Online Games', logo: gamesLogo, Icon: null },
+  { link: linkOptions({ to: '/freshflix', search: { page: 1 } }), name: 'FreshFlix', description: 'Discover movies and series', tone: 'flix', Icon: Clapperboard, live: false },
+  { link: linkOptions({ to: '/radio', search: {} }), name: 'Fresh Radio', description: 'Listen to live radio stations', tone: 'radio', Icon: Radio, live: true },
+  { link: linkOptions({ to: '/tv', search: {} }), name: 'Fresh TV', description: 'Watch live television channels', tone: 'tv', Icon: Tv, live: true },
+  { link: linkOptions({ to: '/tube' }), name: 'FreshTube', description: 'Explore educational videos', tone: 'tube', Icon: GraduationCap, live: false },
+  { link: linkOptions({ to: '/music' }), name: 'Fresh Music', description: 'Find songs and musicians', tone: 'music', Icon: Music2, live: false },
+  { link: linkOptions({ to: '/games' }), name: 'Fresh Games', description: 'Play and discover online games', tone: 'games', Icon: Gamepad2, live: false },
 ] as const;
 
 function EntertainmentPage() {
@@ -32,14 +29,16 @@ function EntertainmentPage() {
       <p>Listen, watch or play. Choose your next stop.</p>
     </header>
     <div className="entertainment-grid">
-      {destinations.map(({ link, name, description, logo, Icon }, index) => (
-        <Link key={name} {...link} className="entertainment-card" aria-label={name}>
-          <span className={`entertainment-card-icon${logo ? '' : ' entertainment-card-symbol'}`}>
-            {logo ? <img src={logo.url} alt="" width={96} height={96} fetchPriority={index === 0 ? 'high' : 'auto'} /> : Icon && <Icon aria-hidden="true" strokeWidth={1.8} />}
+      {destinations.map(({ link, name, description, tone, Icon, live }) => (
+        <Link key={name} {...link} className="entertainment-card" data-tone={tone} aria-label={name}>
+          <span className="entertainment-card-icon">
+            <Icon aria-hidden="true" strokeWidth={1.9} />
           </span>
-          <h2>{name}</h2>
-          <p>{description}</p>
-          <span className="entertainment-card-open">Explore <ArrowUpRight aria-hidden="true" size={18} /></span>
+          <div className="entertainment-card-copy">
+            <div className="entertainment-card-title"><h2>{name}</h2>{live && <span className="entertainment-live">Live</span>}</div>
+            <p>{description}</p>
+          </div>
+          <ChevronRight className="entertainment-card-chevron" aria-hidden="true" size={20} />
         </Link>
       ))}
     </div>
