@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 import { loadRadioCatalog, ugandaStations } from '@/lib/music/live-stations';
-import { loadTvCatalog, liveTvChannels, getLiveTvChannel, type LiveTvSearch } from '@/lib/freshflix/live-tv';
+import { loadTvCatalog, liveTvChannels, getLiveTvChannel, type LiveTvSearch } from '@/lib/tv-tv';
 
 // Immutable public snapshots: load only on directory/search requests, not hover.
 export const radioCatalogOptions = (international = true) => queryOptions({

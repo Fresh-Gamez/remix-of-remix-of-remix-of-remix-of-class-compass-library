@@ -4,7 +4,7 @@ import { isSitemapRouteIncluded, publicCatalogPaths, SITEMAP_BASE_URL, sitemapPa
 import { freshflixCategoryPaths } from '@/lib/freshflix/categories';
 import { gamesCategoryPaths } from '@/lib/games/seo-paths';
 import { documentSeoPaths } from '@/lib/seo-pages';
-import { educationGroups, educationalVideos } from '@/lib/freshflix/educational-videos';
+import { educationGroups, educationalVideos } from '@/lib/tube/educational-videos';
 
 export const Route = createFileRoute('/sitemap.xml')({
   staticData: { sitemap: false },
@@ -37,13 +37,13 @@ export const Route = createFileRoute('/sitemap.xml')({
       if (path) entries.push({ path });
     }
     for (const group of educationGroups) {
-      const location = router.buildLocation({ to: '/freshflix/education/$slug', params: { slug: group.slug }, search: { q: '', page: 1 }, hash: '' });
-      const path = sitemapPathForLocation(router, location, '/freshflix/education/$slug');
+      const location = router.buildLocation({ to: '/tube/education/$slug', params: { slug: group.slug }, search: { q: '', page: 1 }, hash: '' });
+      const path = sitemapPathForLocation(router, location, '/tube/education/$slug');
       if (path) entries.push({ path });
     }
     for (const video of educationalVideos) {
-      const location = router.buildLocation({ to: '/freshflix/lesson/$id', params: { id: video.id }, search: () => ({}), hash: '' });
-      const path = sitemapPathForLocation(router, location, '/freshflix/lesson/$id');
+      const location = router.buildLocation({ to: '/tube/lesson/$id', params: { id: video.id }, search: () => ({}), hash: '' });
+      const path = sitemapPathForLocation(router, location, '/tube/lesson/$id');
       if (path) entries.push({ path });
     }
     if (!entries.length) return new Response('No public pages included', { status: 404, headers: { 'Cache-Control': 'no-store' } });

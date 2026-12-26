@@ -5,7 +5,7 @@ import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/freshflix/ui/button';
 import { FilterSelect } from '@/components/shared/FilterSelect';
 import { LiveTvArtwork, LiveTvChannelCard } from './LiveTvCard';
-import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/freshflix/live-tv';
+import { defaultLiveTvChannel, filterLiveTvChannels, getLiveTvChannel, liveTvChannels, liveTvCategories, liveTvRegions, liveTvCountries, liveTvCountryCounts, liveTvChannelsInCountry, type LiveTvSearch, type LiveTvChannel } from '@/lib/tv-tv';
 import { closePageDock } from '@/lib/freshflix/video-dock';
 
 const LiveTvPlayer = lazy(() => import('./LiveTvPlayer'));
@@ -91,7 +91,7 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
         <section className="live-tv-directory" aria-labelledby="live-tv-directory-title">
           <div className="live-tv-directory-heading">
             <div><p>Keep watching</p><h2 id="live-tv-directory-title">Other TV channels</h2></div>
-            <Link to="/freshflix/live" preload={false} className="live-tv-all-link">View all channels</Link>
+            <Link to="/tv" preload={false} className="live-tv-all-link">View all channels</Link>
           </div>
           <div className="live-tv-grid">{otherChannels.slice(0, limit).map(channel => <LiveTvChannelCard key={channel.id} channel={channel} selected={false} onSelect={selectChannel} />)}</div>
         </section>

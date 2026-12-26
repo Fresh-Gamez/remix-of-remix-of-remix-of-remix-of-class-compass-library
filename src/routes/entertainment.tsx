@@ -17,10 +17,10 @@ export const Route = createFileRoute('/entertainment')({
 
 const destinations = [
   { link: linkOptions({ to: '/freshflix', search: { page: 1 } }), name: 'FreshFlix', description: 'Movies', logo: flixLogo, Icon: null },
-  { link: linkOptions({ to: '/radio/live', search: {} }), name: 'Fresh Radio', description: 'Live Radio', logo: null, Icon: Radio },
-  { link: linkOptions({ to: '/freshflix/live', search: {} }), name: 'Fresh TV', description: 'Live TV', logo: null, Icon: Tv },
-  { link: linkOptions({ to: '/freshflix/education/$slug', params: { slug: 'all' }, search: { q: '', page: 1 } }), name: 'FreshTube', description: 'Educational Videos', logo: null, Icon: GraduationCap },
-  { link: linkOptions({ to: '/radio/artists', search: { letter: 'All', q: '', page: 1 } }), name: 'Fresh Music', description: 'Songs', logo: musicLogo, Icon: null },
+  { link: linkOptions({ to: '/radio', search: {} }), name: 'Fresh Radio', description: 'Live Radio', logo: null, Icon: Radio },
+  { link: linkOptions({ to: '/tv', search: {} }), name: 'Fresh TV', description: 'Live TV', logo: null, Icon: Tv },
+  { link: linkOptions({ to: '/tube' }), name: 'FreshTube', description: 'Educational Videos', logo: null, Icon: GraduationCap },
+  { link: linkOptions({ to: '/music' }), name: 'Fresh Music', description: 'Songs', logo: musicLogo, Icon: null },
   { link: linkOptions({ to: '/games' }), name: 'Fresh Games', description: 'Online Games', logo: gamesLogo, Icon: null },
 ] as const;
 

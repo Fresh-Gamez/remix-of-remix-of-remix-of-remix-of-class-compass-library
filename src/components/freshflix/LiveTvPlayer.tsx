@@ -1,7 +1,7 @@
 import { PlayerPictureInPicture, VideoPresentationBridge } from './PlayerPictureInPicture';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isHLSProvider, isVideoProvider, MediaPlayer, MediaProvider, type MediaPlayerInstance } from '@vidstack/react';
-import type { LiveTvChannel } from '@/lib/freshflix/live-tv';
+import type { LiveTvChannel } from '@/lib/tv-tv';
 import { VideoLoader } from './VideoLoader';
 import { PlayerGestures } from './PlayerGestures';
 import { LiveTvControls } from './LiveTvControls';

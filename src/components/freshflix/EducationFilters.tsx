@@ -1,5 +1,5 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { classLabel, educationFilterOptions, type EducationFilters as Filters, type EducationVideo } from '@/lib/freshflix/educational-videos';
+import { classLabel, educationFilterOptions, type EducationFilters as Filters, type EducationVideo } from '@/lib/tube/educational-videos';
 
 export function EducationFilters({ videos, filters, onChange }: { videos: EducationVideo[]; filters: Filters; onChange: (next: Filters) => void }) {
   const options = educationFilterOptions(videos, filters);

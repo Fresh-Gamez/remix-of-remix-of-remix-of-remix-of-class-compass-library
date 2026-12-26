@@ -1,5 +1,12 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Independent Entertainment sections
+
+- [ ] Move Music, live TV and educational videos to independent addresses and preserve old links.
+- [ ] Give each section its own branding, menu, footer, scoped search and recent searches; keep background audio.
+- [ ] Update Entertainment destinations, themes, metadata, sitemap and GitHub Pages exports.
+- [ ] Verify redirects, catalog-only searches, navigation, phone appearance and persistent audio; run focused tests.
+
 # Entertainment navigation
 
 - [x] Split Entertainment into six cards for FreshFlix, Fresh Radio, Fresh TV, FreshTube, Fresh Music and Fresh Games; all six destinations and returns pass browser checks, with cards above the bottom bar at 360×519, 390×844 and desktop sizes in both themes; all 33 focused tests pass.

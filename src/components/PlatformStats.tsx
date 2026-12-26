@@ -7,8 +7,8 @@ export type PlatformStat = { label: string; value: number; icon: LucideIcon; lin
 export function getRadioStats(totalTracks: number, totalArtists: number): readonly PlatformStat[] {
   return [
     { label: 'Radio Stations', value: radioCatalogMetadata.totalStations, icon: Radio, link: linkOptions({ to: '/radio/live' }) },
-    { label: 'Songs', value: totalTracks, icon: Music2, link: linkOptions({ to: '/radio/artists', search: { letter: 'All', q: '', page: 1 } }) },
-    { label: 'Musicians', value: totalArtists, icon: Users, link: linkOptions({ to: '/radio/artists', search: { letter: 'All', q: '', page: 1 } }) },
+    { label: 'Songs', value: totalTracks, icon: Music2, link: linkOptions({ to: '/music/artists', search: { letter: 'All', q: '', page: 1 } }) },
+    { label: 'Musicians', value: totalArtists, icon: Users, link: linkOptions({ to: '/music/artists', search: { letter: 'All', q: '', page: 1 } }) },
   ];
 }
 export const tvStatIcons = { channels: Tv, countries: Globe2, movies: Film };

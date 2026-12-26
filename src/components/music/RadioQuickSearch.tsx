@@ -23,13 +23,13 @@ export function RadioQuickSearch(props: Pick<SearchDialogProps, 'open' | 'onOpen
     const rows: Array<{ item: QuickSearchItem; score: number }> = [];
     for (const song of music.songs) rows.push({ score: rank(song.title, song.artist) ?? 100,
       item: { id: `song:${song.artistId}:${song.id}`, title: song.title, detail: `Song · ${song.artist}`, icon: <Music2 aria-hidden="true" />,
-        select: () => { void navigate({ to: '/radio/song/$artistId/$songId', params: { artistId: song.artistId, songId: song.id } }); } } });
+        select: () => { void navigate({ to: '/music/song/$artistId/$songId', params: { artistId: song.artistId, songId: song.id } }); } } });
     for (const artist of music.artists) rows.push({ score: rank(artist.name) ?? 100,
       item: { id: `artist:${artist.id}`, title: artist.name, detail: `Artist · ${artist.trackCount.toLocaleString()} songs`, icon: <Users aria-hidden="true" />,
-        select: () => { void navigate({ to: '/radio/artist/$artistId', params: { artistId: artist.id } }); } } });
+        select: () => { void navigate({ to: '/music/artist/$artistId', params: { artistId: artist.id } }); } } });
     for (const station of stations) rows.push({ score: rank(station.title) ?? 100,
       item: { id: `station:${station.id}`, title: station.title, detail: ['Live radio', station.station?.country].filter(Boolean).join(' · '), icon: <Radio aria-hidden="true" />,
-        select: () => { void navigate({ to: '/radio/song/$artistId/$songId', params: { artistId: station.artistId, songId: station.id } }); } } });
+        select: () => { void navigate({ to: '/music/song/$artistId/$songId', params: { artistId: station.artistId, songId: station.id } }); } } });
     rows.sort((a, b) => a.score - b.score || a.item.title.localeCompare(b.item.title));
     return { items: rows.slice(0, 5).map(row => row.item), total: rows.length, more: music.more || stations.length === 60 };
   }, [client, navigate]);

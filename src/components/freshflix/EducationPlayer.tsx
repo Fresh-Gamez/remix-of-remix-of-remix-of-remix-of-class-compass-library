@@ -3,7 +3,7 @@ import { AlertTriangle, ExternalLink, Play, RotateCcw, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { VideoLoader } from './VideoLoader';
 import { closePageDock, useDockItem } from '@/lib/freshflix/video-dock';
-import type { EducationVideo } from '@/lib/freshflix/educational-videos';
+import type { EducationVideo } from '@/lib/tube/educational-videos';
 const loadPlayer = () => import('./MoviePlayer');
 const MoviePlayer = lazy(loadPlayer);
 const warm = () => { void loadPlayer().catch(() => {}); };
