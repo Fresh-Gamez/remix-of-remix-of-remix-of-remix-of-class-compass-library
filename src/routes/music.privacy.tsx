@@ -3,7 +3,7 @@ import { musicHead } from '@/lib/music/catalog';
 import { PUBLIC_CONTACT_EMAIL } from '@/lib/music/site';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 
-export const Route = createFileRoute('/music/privacy')({ staticData: { sitemap: false },
+export const Route = createFileRoute('/music/privacy')({ staticData: { sitemap: true },
   head: () => musicHead('Privacy Policy', 'Learn what information Fresh Music uses for music playback, device preferences and third-party media delivery.', undefined, '/privacy'),
   component: PrivacyPage,
 });

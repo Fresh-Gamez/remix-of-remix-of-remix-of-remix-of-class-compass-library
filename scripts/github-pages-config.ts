@@ -12,6 +12,8 @@ export function githubPagesPaths() {
     // Radio entry pages and counter destinations must also exist on static hosting.
     '/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/search', '/radio/top-100', '/radio/top10',
     '/radio/about', '/radio/privacy', '/radio/terms', '/radio/copyright',
+    // Keep these previously shared bookmarks reachable without the 404 app shell.
+    '/radio/eddykenzo', '/radio/genres/kadongo-kamu', '/music/eddykenzo', '/music/genres/kadongo-kamu',
     // Static entertainment entry pages; individual title links still use the 404.html app shell.
     '/freshflix', '/freshflix/live', '/freshflix/education/all', '/games', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
     '/freshflix/privacy', '/freshflix/terms', '/freshflix/dmca',

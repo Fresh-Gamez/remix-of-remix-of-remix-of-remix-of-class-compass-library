@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { musicHead } from '@/lib/music/catalog';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 
-export const Route = createFileRoute('/music/terms')({ staticData: { sitemap: false },
+export const Route = createFileRoute('/music/terms')({ staticData: { sitemap: true },
   head: () => musicHead('Terms of Use', 'Read the terms for browsing, listening, sharing and using the Fresh Music music collection.', undefined, '/terms'),
   component: TermsPage,
 });

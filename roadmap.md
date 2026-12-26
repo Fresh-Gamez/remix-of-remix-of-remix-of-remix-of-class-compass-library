@@ -2,6 +2,9 @@
 
 # Independent Entertainment sections
 
+- [x] Fix the Radio counter destination, export legacy Eddy Kenzo/Kadongo Kamu bookmarks and include Music information pages in the sitemap; 60 focused tests pass, four Music pages render, both old bookmarks return 301 redirects, and all 3,363 sitemap pages have export entries.
+- [ ] Copy the protected publishing list to fresh-teacher.github.io and deploy (waits on production repository update).
+
 - [x] Move Music, live TV and educational videos to independent addresses and preserve old links.
 - [x] Give each section its own branding, menu, footer, scoped search and recent searches; keep background audio.
 - [x] Update Entertainment destinations, themes, metadata, sitemap and GitHub Pages exports.

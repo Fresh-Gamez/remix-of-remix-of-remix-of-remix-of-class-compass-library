@@ -30,3 +30,9 @@ it.each(['/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/s
 it.each(['/radio', '/music', '/tv', '/tube', '/freshflix', '/games', '/tube/education/all'])('exports the independent Entertainment destination %s', path => {
   expect(githubPagesPaths()).toContain(path);
 });
+it.each(['/radio/eddykenzo', '/radio/genres/kadongo-kamu', '/music/eddykenzo', '/music/genres/kadongo-kamu'])('exports the bookmarked redirect path %s', path => {
+  expect(githubPagesPaths()).toContain(path);
+});
+it.each(['/music/about', '/music/privacy', '/music/terms', '/music/copyright'])('exports the public Music information page %s', path => {
+  expect(githubPagesPaths()).toContain(path);
+});

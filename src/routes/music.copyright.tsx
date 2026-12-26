@@ -3,7 +3,7 @@ import { musicHead } from '@/lib/music/catalog';
 import { PUBLIC_CONTACT_EMAIL } from '@/lib/music/site';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 
-export const Route = createFileRoute('/music/copyright')({ staticData: { sitemap: false },
+export const Route = createFileRoute('/music/copyright')({ staticData: { sitemap: true },
   head: () => musicHead('Copyright and Content Requests', 'How rights holders and authorised representatives can request a review of music or artwork on Fresh Music.', undefined, '/copyright'),
   component: CopyrightPage,
 });

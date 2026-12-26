@@ -3,7 +3,7 @@ import { musicHead } from '@/lib/music/catalog';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/music/about')({ staticData: { sitemap: false },
+export const Route = createFileRoute('/music/about')({ staticData: { sitemap: true },
   head: () => musicHead('About Fresh Music', 'Learn how Fresh Music helps listeners discover artists and songs from its Ugandan music collection.', undefined, '/about'),
   component: AboutPage,
 });

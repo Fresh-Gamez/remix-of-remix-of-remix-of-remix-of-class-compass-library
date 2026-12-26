@@ -6,7 +6,7 @@ import { radioCatalogMetadata } from '@/lib/music/live-stations';
 export type PlatformStat = { label: string; value: number; icon: LucideIcon; link: LinkOptions };
 export function getRadioStats(totalTracks: number, totalArtists: number): readonly PlatformStat[] {
   return [
-    { label: 'Radio Stations', value: radioCatalogMetadata.totalStations, icon: Radio, link: linkOptions({ to: '/radio/live' }) },
+    { label: 'Radio Stations', value: radioCatalogMetadata.totalStations, icon: Radio, link: linkOptions({ to: '/radio' }) },
     { label: 'Songs', value: totalTracks, icon: Music2, link: linkOptions({ to: '/music/artists', search: { letter: 'All', q: '', page: 1 } }) },
     { label: 'Musicians', value: totalArtists, icon: Users, link: linkOptions({ to: '/music/artists', search: { letter: 'All', q: '', page: 1 } }) },
   ];
