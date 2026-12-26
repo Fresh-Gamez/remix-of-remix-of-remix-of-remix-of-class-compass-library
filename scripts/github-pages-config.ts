@@ -10,7 +10,7 @@ export function githubPagesPaths() {
     '/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/search', '/radio/top-100', '/radio/top10',
     '/radio/about', '/radio/privacy', '/radio/terms', '/radio/copyright',
     // Static entertainment entry pages; individual title links still use the 404.html app shell.
-    '/freshflix', '/freshflix/live', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
+    '/freshflix', '/freshflix/live', '/freshflix/education/all', '/games', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
     '/freshflix/privacy', '/freshflix/terms', '/freshflix/dmca',
     ...categorySlugs.map(slug => `/freshflix/category/${slug}`),
     ...Object.keys(resources).map(path => `/${path}`),
